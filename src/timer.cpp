@@ -24,11 +24,17 @@ CALLBACK onTick(LPVOID arg,
 #ifdef DEBUG
     std::cout << "tick" << std::endl;
 #endif
+
+    if (timer->ontick != nullptr)
+    {
+        timer->ontick(timer);
+    }
 }
 
 Timer::Timer() :
     hTimer(nullptr),
-    tick(10000)
+    tick(10000),
+    ontick(nullptr)
 {
     hTimer = ::CreateWaitableTimer(
         nullptr, // security attributes

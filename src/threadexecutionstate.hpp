@@ -1,5 +1,7 @@
 #pragma once
 
+#include <iostream>
+
 #include "windows.h"
 
 class ThreadExecution
@@ -20,6 +22,10 @@ class ThreadExecutionState
 private:
     int previous;
 public:
-    ThreadExecutionState(const int& state);
-    ~ThreadExecutionState();
+    ThreadExecutionState() = default;
+    ThreadExecutionState(const int&);
+
+    // void operator=(const int&);
+
+    void reset();
 };

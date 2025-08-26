@@ -3,6 +3,7 @@
 #include <string>
 #include <sstream>
 #include <iostream>
+#include <functional>
 
 #include "windows.h"
 
@@ -20,4 +21,5 @@ public:
     bool start();
     bool start(unsigned int ms);
     void stop();
+    std::function<bool(Timer*)> ontick;
 };

@@ -1,5 +1,6 @@
 #include <cstdlib>
 #include <iostream>
+#include <functional>
 
 #include <windows.h>
 
@@ -23,10 +24,18 @@ main(int    argc,
         return EXIT_FAILURE;
     }
 
-    ThreadExecutionState es =
-          ThreadExecution::Continuous
+    ThreadExecutionState
+        es = ThreadExecution::Continuous
         | ThreadExecution::SystemRequired
+           | ThreadExecution::DisplayRequired
         | ThreadExecution::AwayModeRequired;
+
+    timer.ontick = [&es](Timer* t)
+        {
+            ::keybd_event(VK_F16, 0, KEYEVENTF_EXTENDEDKEY, 0);
+
+            return true;
+        };
 
     while (true) {
         ::SleepEx(INFINITE, true);
