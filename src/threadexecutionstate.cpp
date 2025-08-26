@@ -1,10 +1,16 @@
 #include "threadexecutionstate.hpp"
 
 
-ThreadExecutionState&
-ThreadExecutionState::operator=(ThreadExecution::State& state)
+ThreadExecutionState::ThreadExecutionState(const int& state) :
+    previous(0)
 {
-    ::SetThreadExecutionState(ES_CONTINUOUS);
+    previous = ::SetThreadExecutionState(state);
+}
 
-    return *this;
+ThreadExecutionState::~ThreadExecutionState()
+{
+    if (previous != 0)
+    {
+        ::SetThreadExecutionState(previous);
+    }
 }

@@ -17,7 +17,9 @@ public:
 
 class ThreadExecutionState
 {
+private:
+    int previous;
 public:
-    ThreadExecutionState() = default;
-    ThreadExecutionState& operator=(ThreadExecution::State& state);
+    ThreadExecutionState(const int& state);
+    ~ThreadExecutionState();
 };
