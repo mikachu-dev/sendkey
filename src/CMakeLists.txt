@@ -1,19 +1,23 @@
 cmake_minimum_required(VERSION 3.10)
-project(ki)
+project(sendkeys)
 
 # include_directories(".")
 
+option(DEBUG OFF "Compile with DEBUG code.")
 
-add_executable(ki main.cpp
+
+add_executable(sendkeys main.cpp
                   timer.cpp
                   timer.hpp
                   threadexecutionstate.cpp
                   threadexecutionstate.hpp
                   )
 
-#target_compile_definitions(ki PRIVATE -D_)
+if (DEBUG)
+    target_compile_definitions(sendkeys PRIVATE -DDEBUG)
+else ()
+    target_compile_definitions(sendkeys PRIVATE -DNDEBUG)
+endif()
 
-
-target_link_libraries(ki user32
-                         )
+target_link_libraries(sendkeys user32)
 
