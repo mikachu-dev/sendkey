@@ -27,7 +27,10 @@ CALLBACK onTick(LPVOID arg,
 
     if (timer->ontick != nullptr)
     {
-        timer->ontick(timer);
+        if (!timer->ontick(timer))
+        {
+            timer->stop();
+        }
     }
 }
 

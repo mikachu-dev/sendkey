@@ -30,9 +30,9 @@ main(int    argc,
            | ThreadExecution::DisplayRequired
         | ThreadExecution::AwayModeRequired;
 
-    timer.ontick = [&es](Timer* t)
+    timer.ontick = [](Timer* t)
         {
-            ::keybd_event(VK_F16, 0, KEYEVENTF_EXTENDEDKEY, 0);
+            ::keybd_event(VK_F17, 0, KEYEVENTF_EXTENDEDKEY, 0);
 
             return true;
         };
