@@ -11,16 +11,6 @@
 static 
 std::map<std::string, int> key_map =
 {
-    /*
-     * WM_KEYUP/DOWN/CHAR HIWORD(lParam) flags
-     */
-    { "KF_EXTENDED"       , 0x0100 },
-    { "KF_DLGMODE"        , 0x0800 },
-    { "KF_MENUMODE"       , 0x1000 },
-    { "KF_ALTDOWN"        , 0x2000 },
-    { "KF_REPEAT"         , 0x4000 },
-    { "KF_UP"             , 0x8000 },
-
 
     /*
      * Virtual Keys, Standard Set
@@ -317,16 +307,42 @@ std::map<std::string, int> key_map =
 };
 
 int
+get_key(std::string name, int def)
+{
+    if (key_map.find(name) != key_map.end())
+    {
+        return key_map[name];
+    }
+
+    name = "VK_" + name;
+
+    if (key_map.find(name) != key_map.end())
+    {
+        return key_map[name];
+    }
+
+    return def;
+}
+
+int
 main(int    argc,
     char** argv)
 {
+    int key = VK_F17;
+
+    if (argc >= 2)
+    {
+        key = get_key(argv[1], key);
+#ifdef DEBUG
+        std::cout << "using key: " << key << std::endl;
+#endif
+    }
+
     Timer timer;
 
-    HWND hwnd = ::GetForegroundWindow();
+    timer.setTick(60000);
 
-    timer.setTick(1000);
-
-    if (!timer.start(5000))
+    if (!timer.start())
     {
         std::cerr << "start error" << std::endl;
 
@@ -339,9 +355,11 @@ main(int    argc,
            | ThreadExecution::DisplayRequired
         | ThreadExecution::AwayModeRequired;
 
-    timer.ontick = [](Timer* t)
+    timer.ontick = [&key](Timer* t)
         {
-            ::keybd_event(VK_F17, 0, KEYEVENTF_EXTENDEDKEY, 0);
+            HWND hwnd = ::GetForegroundWindow();
+
+            ::keybd_event(key, 0, KEYEVENTF_EXTENDEDKEY, 0);
 
             return true;
         };
